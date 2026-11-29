@@ -4,16 +4,11 @@
 
 <br>
 
-`lcmv_stats` is the analytical companion to
+> `lcmv_stats` is the analytical companion to
 **[lcmv_xtra](https://github.com/cimt-unia/lcmv_xtra)**. It does no beamforming
-and no epoching — it consumes standardized `.npz` tensors produced *after*
+and no epoching, it consumes standardized `.npz` tensors produced *after*
 source estimation and answers three questions:
 
-| Family | Question it answers | Input tensors |
-|---|---|---|
-| `sp_*` | How well do source ROIs reproduce the LFP spectrum? | **custom-ROI** tensors |
-| `cimt_*` | Which atlas connections differ between conditions? Which features classify groups? | **CIMT 448-ROI atlas** tensors |
-| `tx_*` | Which EEG epochs are toxic (reject before beamforming)? How do spectra correlate per band? | MNE epochs + tensors |
 
 <br>
 
@@ -24,7 +19,6 @@ pip install git+https://github.com/cimt-unia/lcmv_stats.git
 ```
 
 Requires `lcmv_xtra` (pulled automatically) for the CIMT atlas labels.
-
 
 
 <br>
@@ -116,12 +110,14 @@ See `notebooks/` for runnable tutorials (all synthetic data, no dataset needed):
 
 <br>
 
-## Repository layout
+## Summary
 
-```
-lcmv_stats-main/
-├── pyproject.toml
-├── README.md
-├── lcmv_stats/          # the package (13 modules)
-└── notebooks/           # 01–05 tutorial scripts (synthetic data)
-```
+<br>
+
+| Family | Question it answers | Input tensors |
+|---|---|---|
+| `sp_*` | How well do source ROIs reproduce the LFP spectrum? | **custom-ROI** tensors |
+| `cimt_*` | Which atlas connections differ between conditions? Which features classify groups? | **CIMT 448-ROI atlas** tensors |
+| `tx_*` | Which EEG epochs are toxic (reject before beamforming)? How do spectra correlate per band? | MNE epochs + tensors |
+
+
