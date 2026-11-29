@@ -1,5 +1,4 @@
 # lcmv_stats
-
 Tensor-native statistical analysis for LCMV source-reconstructed HD-EEG.
 
 
