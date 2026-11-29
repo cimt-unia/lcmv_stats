@@ -1,5 +1,7 @@
 # lcmv_stats
 
+<br>
+
 **Tensor-native statistical analysis for LCMV source-reconstructed HD-EEG.**
 
 `lcmv_stats` is the analytical companion to
@@ -12,6 +14,20 @@ source estimation and answers three questions:
 | `sp_*` | How well do source ROIs reproduce the LFP spectrum? | **custom-ROI** tensors |
 | `cimt_*` | Which atlas connections differ between conditions? Which features classify groups? | **CIMT 448-ROI atlas** tensors |
 | `tx_*` | Which EEG epochs are toxic (reject before beamforming)? How do spectra correlate per band? | MNE epochs + tensors |
+
+<br>
+
+## Installation
+
+```bash
+pip install git+https://github.com/cimt-unia/lcmv_stats.git
+```
+
+Requires `lcmv_xtra` (pulled automatically) for the CIMT atlas labels.
+
+
+
+<br>
 
 ## Tensor contract
 
@@ -27,6 +43,8 @@ All tensor-consuming modules agree on one format:
 `roi_names` are **positions** on the ROI axis — match them by name, never by
 atlas index. Epoching happens outside the library; `cimt_foundation.epoch_tensor`
 is provided for the one case where you need it (continuous → epoched).
+
+<br>
 
 ## Module map
 
@@ -65,24 +83,8 @@ carry atlas names.
 | `tx_eeg` | sensor-space, **before** source estimation: MNE epoch loading, bad-epoch masking, spectral core, and the 4 toxic-epoch features (`eeg_jump_ratio_max`, `eeg_kurt_ch_max`, `eeg_flatline_frac`, `eeg_band_snr` — band selectable via `signal_band`) |
 | `tx_analysis` | tensor I/O (`load_tensor`, `load_tensor_batch`), `band_correlation` (arbitrary band, not just theta), and report plots incl. before/after rejection impact |
 
-## Installation
+<br>
 
-```bash
-pip install git+https://github.com/cimt-unia/lcmv_stats.git
-```
-
-Requires `lcmv_xtra` (pulled automatically) for the CIMT atlas labels.
-
-For notebook use without installing, put the `lcmv_stats/` directory itself on
-`sys.path` — every module also supports flat imports:
-
-```python
-import sys
-sys.path.insert(0, "path/to/lcmv_stats")
-import sp_viz          # flat style (legacy notebooks)
-# or
-import lcmv_stats.sp_viz   # package style
-```
 
 ## Quick start
 
@@ -111,6 +113,8 @@ See `notebooks/` for runnable tutorials (all synthetic data, no dataset needed):
 | `03_tx_analysis_band_correlation.py` | `band_correlation` across selectable bands |
 | `04_sp_spectral_core.py` | PSD → 1/f flatten → band metrics |
 | `05_cimt_atlas_pipeline.py` | CIMT-atlas tensors: WPLI stats, ML dataset, viz |
+
+<br>
 
 ## Repository layout
 
