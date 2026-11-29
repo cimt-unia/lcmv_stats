@@ -1,8 +1,8 @@
 # lcmv_stats
 
-<br>
-
 **Tensor-native statistical analysis for LCMV source-reconstructed HD-EEG.**
+
+<br>
 
 `lcmv_stats` is the analytical companion to
 **[lcmv_xtra](https://github.com/cimt-unia/lcmv_xtra)**. It does no beamforming
