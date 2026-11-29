@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lcmv_stats"
-version = "0.5.0"
-description = "Statistical analysis tools for LCMV source-reconstructed EEG/MEG data, optimized for the CIMT Unified Atlas."
+version = "0.6.0"
+description = "Tensor-native statistical analysis for LCMV source-reconstructed HD-EEG: spectral fidelity (sp_*), CIMT-atlas connectivity/ML (cimt_*), toxic-epoch detection (tx_*)."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
@@ -25,8 +25,10 @@ dependencies = [
     "scipy>=1.7.0",
     "matplotlib>=3.4.0",
     "mne>=1.0.0",
-    "spectral_connectivity>=0.1.0",
-    # Install lcmv_xtra directly from GitHub
+    "joblib>=1.0.0",
+    "mne-connectivity>=0.6.0",
+    "spectral-connectivity>=0.1.0",
+    # Required for the CIMT 448-ROI atlas labels (cimt_* modules)
     "lcmv_xtra @ git+https://github.com/cimt-unia/lcmv_xtra.git",
 ]
 
